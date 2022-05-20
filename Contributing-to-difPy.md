@@ -18,7 +18,7 @@ To contribute to the source code of difPy, please follow the instructions:
 4. **Implement/fix your difPy feature**. 
 5. Test your changes.
 6. Push the changes to the `remote` origin fork on Github.
-7. **Open a pull request** from your fork to the `develop` branch of the original diyPy repo. 
+7. **Open a pull request** from your fork to the `develop` branch of the original difPy repo. 
 
 Your pull request and implementation will be reviewed and approved if it passes all the guidelines and tests. Make sure to follow the coding guidelines and always:
 
