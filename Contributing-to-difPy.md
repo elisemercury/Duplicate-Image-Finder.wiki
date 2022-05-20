@@ -23,5 +23,6 @@ To contribute to the source code of difPy, please follow the instructions:
 Your pull request and implementation will be reviewed and approved if it passes all the guidelines and tests. Make sure to follow the coding guidelines and always:
 
 :point_right: comment your code  
-:point_right: follow the code style of the project, including indentation
+:point_right: follow the code style of the project, including indentation  
+:point_right: update the [README.md](https://github.com/elisemercury/Duplicate-Image-Finder/blob/main/README.md) instructions
 
