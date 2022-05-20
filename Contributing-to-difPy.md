@@ -1,5 +1,3 @@
-# Contributing to difPy
-
 DifPy is constantly updated with code improvements, new features and requests from the community. Contributions are a good way to give feedback and to improve the functionalities and quality of the package. 
 
 **Do you feel like difPy is missing a certain feature? Or do you have an idea of how to improve difPy?**
