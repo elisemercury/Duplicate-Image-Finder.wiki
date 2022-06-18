@@ -88,7 +88,7 @@ dif(directory_A, directory_B, similarity="normal", px_size=50,
 | Parameter | Type | Default Value | Other Values |
 | ------ | :---: | :---: | ------ | 
 | similarity | `str` | `'normal'` | `high`, `low` |
-| px_size | `int` | `50` | any int or float (not recommended to change default) |
+| px_size | `int`, `float` | `50` | any int or float (not recommended to change default) |
 | sort_output | `bool` | `False` | `True` |
 | show_output | `bool` | `False` | `True` |
 | show_progress| `bool` | `False` | `True` |
