@@ -77,6 +77,29 @@ search.stats
  "total_images_found" : 1024}
 ``` 
 
+## CLI Usage
+The output of difPy is then written to files that are saved in the working directory. "xxx" is a unique identifier for the difPy process:
+
+```python
+python dif.py -A "C:/Path/to/Folder_A/"
+
+python dif.py -A "C:/Path/to/Folder_A/" -B "C:/Path/to/Folder_B/"
+```
+It supports the following arguments:
+
+```python
+dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-s [{low,normal,high}]] [-px [PX_SIZE]] [-so [{True,False}]]
+       [-o [{True,False}]] [-p [{True,False}]] [-d [{True,False}]] [-D [{True,False}]]
+```
+
+The output of difPy is then written to files and saved in the working directory, where "xxx" is a unique timestamp:
+
+```python
+difPy_results_xxx.json
+difPy_lower_quality_xxx.txt
+difPy_stats_xxx.json
+```
+
 ## Additional Parameters
 DifPy has the following optional parameters:
 
