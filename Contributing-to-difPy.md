@@ -26,7 +26,7 @@ Your pull request and implementation will be reviewed and approved if it passes 
 :point_right: follow the code style of the project, including indentation  
 :point_right: update the [README.md](https://github.com/elisemercury/Duplicate-Image-Finder/blob/main/README.md) instructions
 
-## Be Featured as difpy-"Related Project"
+## Be Featured as difPy-"Related Project"
 
 **Have you been working on a project that is based 🧬 on, or inspired ✨ by difPy?**
 
