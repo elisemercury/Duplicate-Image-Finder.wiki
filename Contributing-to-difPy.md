@@ -26,3 +26,10 @@ Your pull request and implementation will be reviewed and approved if it passes 
 :point_right: follow the code style of the project, including indentation  
 :point_right: update the [README.md](https://github.com/elisemercury/Duplicate-Image-Finder/blob/main/README.md) instructions
 
+## Be Featured as difpy-"Related Project"
+
+**Have you been working on a project that is based 🧬 on, or inspired ✨ by difPy?**
+
+We would love to feature your project in the "[Related Projects](https://github.com/elisemercury/Duplicate-Image-Finder#related-projects)" section of the difPy readme! 
+
+Feel free to fork difPy, edit the README.md file, add your project name and the repository link, and open a new pull request. After your project has been reviewed and passes the requirements, your pull request will be approved.
