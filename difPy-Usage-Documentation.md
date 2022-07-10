@@ -88,9 +88,14 @@ python dif.py -A "C:/Path/to/Folder_A/" -B "C:/Path/to/Folder_B/"
 It supports the following arguments:
 
 ```python
-dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-s [{low,normal,high}]] [-px [PX_SIZE]] [-so [{True,False}]]
-       [-o [{True,False}]] [-p [{True,False}]] [-d [{True,False}]] [-D [{True,False}]]
+dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-Z [OUTPUT_DIRECTORY]] [-s [{low,normal,high}]] 
+       [-px [PX_SIZE]] [-p [{True,False}]] [-o [{True,False}]] [-so [{True,False}]] 
+       [-d [{True,False}]] [-D [{True,False}]]
 ```
+
+| | Parameter | Type | Default Value | Other Values |
+| ------ | ------ | :---: | :---: | ------ | 
+| `-A` | directory_A| `str` | `'normal'` | `high`, `low` |
 
 The output of difPy is then written to files and saved in the working directory, where "xxx" is a unique timestamp:
 
