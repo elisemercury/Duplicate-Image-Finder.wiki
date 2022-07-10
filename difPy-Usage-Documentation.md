@@ -154,9 +154,9 @@ The higher the px_size, the more computational ressources and time required.
 
 Per default, difPy will set this parameter to ``True``, so that you can see where your lengthy processing is. Change this value to ``False`` to disable the progress bar.
 
-```False```= (default) no progress bar is shown
+```True``` = (default) outputs a progress bar
 
-```True``` = outputs a progress bar
+```False```= no progress bar is shown
 
 ### show_output (bool)
 
