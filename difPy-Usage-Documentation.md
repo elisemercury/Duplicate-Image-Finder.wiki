@@ -103,7 +103,7 @@ dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-Z [OUTPUT_DIRECTORY]] [-s [{low,
 | `-s` | similarity | `-d` | `delete` |
 | `-px` | px_size | `-D` | `silent_del` |
 
-The output of difPy is then written to files and saved in the working directory, where "xxx" is a unique timestamp:
+The output of difPy is then written to files and saved in the working directory by default, or to the folder specified in the `-Z / -output_directory` parameter. The "xxx" in the filename are unique timestamps:
 
 ```python
 difPy_results_xxx.json
