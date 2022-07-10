@@ -1,6 +1,6 @@
 ## What is difPy?
 
-DifPy searches for images in **one or two different folders**, compares the images it found and checks whether these are duplicates. 
+DifPy searches for images in **one or two different folders**, including the images in their **sub folders**, compares the images it found and checks whether these are duplicates. 
 
 DifPy does not compare images based on their hashes. It compares them based on their **tensors** i. e. the image content - this allows difPy to not only search for duplicate images, but also for **similar** images!
 
@@ -77,6 +77,8 @@ search.stats
  "total_dupl_sim_found" : 1024}
 ``` 
 
+:bell: Since [version v2.4](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4), the `.stats` tag `"total_images_found"` has been changed to `"total_dupl_sim_found"`.
+
 ## CLI Usage
 The output of difPy is then written to files that are saved in the working directory. "xxx" is a unique identifier for the difPy process:
 
@@ -93,9 +95,13 @@ dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-Z [OUTPUT_DIRECTORY]] [-s [{low,
        [-d [{True,False}]] [-D [{True,False}]]
 ```
 
-| | Parameter | Type | Default Value | Other Values |
-| ------ | ------ | :---: | :---: | ------ | 
-| `-A` | directory_A| `str` | `'normal'` | `high`, `low` |
+| | Parameter | | Parameter |
+| :---: | ------ | :---: | ------ | 
+| `-A` | directory_A | `-p` | `show_progress` |
+| `-B` | directory_B | `-o` | `show_output` |
+| `-Z` | output_directory | `-so` | `sort_output` |
+| `-s` | similarity | `-d` | `delete` |
+| `-px` | px_size | `-D` | `silent_del` |
 
 The output of difPy is then written to files and saved in the working directory, where "xxx" is a unique timestamp:
 
@@ -110,18 +116,20 @@ DifPy has the following optional parameters:
 
 ```python
 dif(directory_A, directory_B, similarity="normal", px_size=50, 
-    sort_output=False, show_output=False, show_progress=False, delete=False, silent_del=False)
+    show_progress=True, show_output=False, sort_output=False, delete=False, silent_del=False)
 ```
 
 | Parameter | Type | Default Value | Other Values |
 | ------ | :---: | :---: | ------ | 
 | similarity | `str` | `'normal'` | `high`, `low` |
 | px_size | `int`, `float` | `50` | any int or float (not recommended to change default) |
-| sort_output | `bool` | `False` | `True` |
+| show_progress| `bool` | `True` | `False` |
 | show_output | `bool` | `False` | `True` |
-| show_progress| `bool` | `False` | `True` |
+| sort_output | `bool` | `False` | `True` |
 | delete | `bool` | `False` | `True` (use with care, cannot be undone) |
 | silent_del | `bool` | `False` | `True` (use with care, cannot be undone) |
+
+:bell: Since [version v2.4.1](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4.1), the parameter `show_progress` has been changed to default `True`.
 
 ### similarity (str)
 
@@ -141,6 +149,22 @@ DifPy can f. e. search for exact matching duplicate images, or images that look 
 
 Absolute size in pixels (width x height) of the images before being compared.
 The higher the px_size, the more computational ressources and time required. 
+
+### show_progress (bool)
+
+Per default, difPy will set this parameter to ``True``, so that you can see where your lengthy processing is. Change this value to ``False`` to disable the progress bar.
+
+```False```= (default) no progress bar is shown
+
+```True``` = outputs a progress bar
+
+### show_output (bool)
+
+Per default, difPy will output only the filename of the duplicate images it found. If you want the duplicate images to be shown in the console output, change this value to ``True``.
+
+```False```= (default) outputs filename of the duplicate/similar images found
+
+```True``` = outputs a sample and the filename
    
 ### sort_output (bool)
 
@@ -150,28 +174,11 @@ Per default, difPy will output the filenames of the duplicate images within a di
 
 ```True``` = outputs filesnames of duplicate/similar images in alphabetic order
 
-### show_output (bool)
-
-Per default, difPy will output only the filename of the duplicate images it found. If you want the duplicate images to be shown in the console output, change this value to ``True``.
-
-```False```= (default) outputs filename of the duplicate/similar images found
-
-```True``` = outputs a sample and the filename
-
-
-### show_progress (bool)
-
-Per default, difPy will set this progress bar to ``False``. If you want to see where your lengthy processing is, change this value to ``True``.
-
-```False```= (default) no progress bar is shown
-
-```True``` = outputs a progress bar
-
 ### delete (bool)
 
 ! Please use with care, as this cannot be undone
 
-When set to ``True``, the lower resolution duplicate images that were found by difPy are deleted from the folder. Asks for user confirmation before deleting the images. To skip the user confimation, set silent_del to ```True```.  
+When set to ``True``, the lower resolution duplicate images that were found by difPy are deleted from the folder. Lower resolution is assumed, when the file size of a file is lower than than its duplicates'. Asks for user confirmation before deleting the images. To skip the user confirmation, set silent_del to ```True```.  
                            
 ### silent_del (bool)
 
