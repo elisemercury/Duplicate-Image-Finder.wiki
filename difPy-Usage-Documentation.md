@@ -1,6 +1,6 @@
 ## What is difPy?
 
-DifPy searches for images in **one or two different folders**, including the images in their **sub folders**, compares the images it found and checks whether these are duplicates. 
+DifPy searches for images in **one or two different folders**, including their **sub folders**, compares the images it found and checks whether these are duplicates. 
 
 DifPy does not compare images based on their hashes. It compares them based on their **tensors** i. e. the image content - this allows difPy to not only search for duplicate images, but also for **similar** images!
 
