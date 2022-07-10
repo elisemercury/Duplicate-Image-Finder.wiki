@@ -80,7 +80,7 @@ search.stats
 :bell: Since [version v2.4](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4), the `.stats` tag `"total_images_found"` has been changed to `"total_dupl_sim_found"`.
 
 ## CLI Usage
-The output of difPy is then written to files that are saved in the working directory. "xxx" is a unique identifier for the difPy process:
+You can make use of difPy through the CLI interface by using the following commands:
 
 ```python
 python dif.py -A "C:/Path/to/Folder_A/"
