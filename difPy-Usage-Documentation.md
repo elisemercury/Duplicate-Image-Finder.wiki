@@ -33,18 +33,22 @@ DifPy gives various types of output that you may use depending on your use case:
 
 ### I. Duplicate/similar images
 
-A **dictionary** of duplicates/similar images that were found: 
+A **dictionary** of duplicates/similar images that were found, where the keys are a **unique id** for each image file:
 
 ```python
 search.result
 
 > Output:
-{"image1" : {"location" : "C:/Path/to/Image/image1.jpg"},
-             "duplicates" : ["C:/Path/to/Image/duplicate_image1.jpg",
-                             "C:/Path/to/Image/duplicate_image2.jpg"]},
+{20220819171549 : {"filename" : "image1.jpg",
+                   "location" : "C:/Path/to/Image/image1.jpg"},
+                   "duplicates" : ["C:/Path/to/Image/duplicate_image1.jpg",
+                                   "C:/Path/to/Image/duplicate_image2.jpg"]},
 ...
 }
 ``` 
+
+:bell: Since [version v2.5](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.5), the keys of `.result` have a unique id for each image, and an entry for the filename has been added in the nested dictionary under the `filename` key.
+
 ### II. Lower quality images
 
 A **list** of duplicates/similar images that have the **lowest quality:** 
@@ -90,8 +94,8 @@ python dif.py -A "C:/Path/to/Folder_A/" -B "C:/Path/to/Folder_B/"
 It supports the following arguments:
 
 ```python
-dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-Z [OUTPUT_DIRECTORY]] [-s [{low,normal,high}]] 
-       [-px [PX_SIZE]] [-p [{True,False}]] [-o [{True,False}]] [-so [{True,False}]] 
+dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-Z [OUTPUT_DIRECTORY]] 
+       [-s [{low,normal,high}]] [-px [PX_SIZE]] [-p [{True,False}]] [-o [{True,False}]]
        [-d [{True,False}]] [-D [{True,False}]]
 ```
 
@@ -99,9 +103,9 @@ dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-Z [OUTPUT_DIRECTORY]] [-s [{low,
 | :---: | ------ | :---: | ------ | 
 | `-A` | directory_A | `-p` | `show_progress` |
 | `-B` | directory_B | `-o` | `show_output` |
-| `-Z` | output_directory | `-so` | `sort_output` |
-| `-s` | similarity | `-d` | `delete` |
-| `-px` | px_size | `-D` | `silent_del` |
+| `-Z` | output_directory | `-d` | `delete` |
+| `-s` | similarity | `-D` | `silent_del` |
+| `-px` | px_size |  |  |
 
 The output of difPy is then written to files and saved in the working directory by default, or to the folder specified in the `-Z / -output_directory` parameter. The "xxx" in the filename is a unique timestamp:
 
@@ -116,22 +120,21 @@ DifPy has the following optional parameters:
 
 ```python
 dif(directory_A, directory_B, similarity="normal", px_size=50, 
-    show_progress=True, show_output=False, sort_output=False, delete=False, silent_del=False)
+    show_progress=True, show_output=False, delete=False, silent_del=False)
 ```
 
 | Parameter | Type | Default Value | Other Values |
 | ------ | :---: | :---: | ------ | 
-| similarity | `str` | `'normal'` | `high`, `low` |
+| similarity | `str, int` | `'normal'` | `high`, `low`, any int |
 | px_size | `int`, `float` | `50` | any int or float (not recommended to change default) |
 | show_progress| `bool` | `True` | `False` |
 | show_output | `bool` | `False` | `True` |
-| sort_output | `bool` | `False` | `True` |
 | delete | `bool` | `False` | `True` (use with care, cannot be undone) |
 | silent_del | `bool` | `False` | `True` (use with care, cannot be undone) |
 
 :bell: Since [version v2.4.1](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4.1), the parameter `show_progress` has been changed to default `True`.
 
-### similarity (str)
+### similarity (str, int)
 
 Depending on which use-case you want to apply difPy for, the granularity for the classification of the images can be adjusted.
 
@@ -142,6 +145,8 @@ DifPy can f. e. search for exact matching duplicate images, or images that look 
 ``"high"`` = searches for duplicate images with extreme precision, f. e. for use with images that contain a lot of text     
 
 ``"low"`` = searches for similar images
+
+To customize the classification threshold and define the MSE value manually, you can set `similarity` to any integer.
 
 ### px_size (int)
 
@@ -168,11 +173,7 @@ Per default, difPy will output only the filename of the duplicate images it foun
    
 ### sort_output (bool)
 
-Per default, difPy will output the filenames of the duplicate images within a dictionary by the order in which they were found. If you want the duplicate images to be ordered alphabetically then set sort_output to `true`.
-
-```False```= (default) output filenames of the duplicate/similar images by order they were found 
-
-```True``` = outputs filesnames of duplicate/similar images in alphabetic order
+:bell: Since [version v2.5](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.5), the `sort_output` parameter has been deprecated.
 
 ### delete (bool)
 
