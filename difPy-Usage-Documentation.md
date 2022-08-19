@@ -47,7 +47,7 @@ search.result
 }
 ``` 
 
-:bell: Since [version v2.5](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.5), the keys of `.result` have a unique id for each image, and an entry for the filename has been added in the nested dictionary under the `filename` key.
+:bell: Since [version v2.4.2](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.5), the keys of `.result` have a unique id for each image, and an entry for the filename has been added in the nested dictionary under the `filename` key.
 
 ### II. Lower quality images
 
@@ -173,7 +173,7 @@ Per default, difPy will output only the filename of the duplicate images it foun
    
 ### sort_output (bool)
 
-:bell: Since [version v2.5](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.5), the `sort_output` parameter has been deprecated.
+:bell: Since [version v2.4.2](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.5), the `sort_output` parameter has been deprecated.
 
 ### delete (bool)
 
