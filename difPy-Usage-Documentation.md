@@ -81,7 +81,7 @@ search.stats
  "total_dupl_sim_found" : 1024}
 ``` 
 
-:bell: Since [version v2.4.2](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4), the `.stats` tag `"total_images_searched"` has been changed to `"total_files_searched"`.
+:bell: Since [version v2.4.2](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4.2), the `.stats` tag `"total_images_searched"` has been changed to `"total_files_searched"`.
 
 :bell: Since [version v2.4](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4), the `.stats` tag `"total_images_found"` has been changed to `"total_dupl_sim_found"`.
 
@@ -150,7 +150,7 @@ DifPy can f. e. search for exact matching duplicate images, or images that look 
 
 ``"low"`` = searches for similar images. MSE threshold is set to 1000.
 
-To customize the classification threshold and define the MSE value manually, you can set `similarity` to any integer.
+:bell: Since [version v2.4.2](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4.2), you can adjust the classification threshold and set the MSE value manually by setting `similarity` to any integer.
 
 ### px_size (int)
 
