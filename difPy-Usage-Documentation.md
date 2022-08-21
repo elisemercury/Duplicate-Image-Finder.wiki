@@ -144,11 +144,11 @@ Depending on which use-case you want to apply difPy for, the granularity for the
 
 DifPy can f. e. search for exact matching duplicate images, or images that look similar, but are not necessarily duplicates.
 
-``"normal"`` = (recommended, default) searches for duplicates (with a certain tolerance)
+``"normal"`` = (recommended, default) searches for duplicates (with a certain tolerance). MSE threshold is set to 200.
 
-``"high"`` = searches for duplicate images with extreme precision, f. e. for use with images that contain a lot of text     
+``"high"`` = searches for duplicate images with extreme precision, f. e. for use with images that contain a lot of details, like text. MSE threshold is set to 0.1.
 
-``"low"`` = searches for similar images
+``"low"`` = searches for similar images. MSE threshold is set to 1000.
 
 To customize the classification threshold and define the MSE value manually, you can set `similarity` to any integer.
 
@@ -157,7 +157,7 @@ To customize the classification threshold and define the MSE value manually, you
 ! Recommended not to change default value
 
 Absolute size in pixels (width x height) of the images before being compared.
-The higher the px_size, the more computational ressources and time required. 
+The higher the px_size, the more computational resources and time required. The lower, the more imprecise the comparison process gets.
 
 ### show_progress (bool)
 
