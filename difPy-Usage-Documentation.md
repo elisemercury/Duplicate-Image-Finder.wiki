@@ -77,9 +77,11 @@ search.stats
                "seconds_elapsed" : 18.6113},
  "similarity_grade" : "normal",
  "similarity_mse" : 200,
- "total_images_searched" : 1032,
+ "total_files_searched" : 1032,
  "total_dupl_sim_found" : 1024}
 ``` 
+
+:bell: Since [version v2.4.2](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4), the `.stats` tag `"total_images_searched"` has been changed to `"total_files_searched"`.
 
 :bell: Since [version v2.4](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4), the `.stats` tag `"total_images_found"` has been changed to `"total_dupl_sim_found"`.
 
@@ -131,6 +133,8 @@ dif(directory_A, directory_B, similarity="normal", px_size=50,
 | show_output | `bool` | `False` | `True` |
 | delete | `bool` | `False` | `True` (use with care, cannot be undone) |
 | silent_del | `bool` | `False` | `True` (use with care, cannot be undone) |
+
+:bell: Since [version v2.4.2](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4.2), the `sort_output` parameter has been deprecated.
 
 :bell: Since [version v2.4.1](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4.1), the parameter `show_progress` has been changed to default `True`.
 
