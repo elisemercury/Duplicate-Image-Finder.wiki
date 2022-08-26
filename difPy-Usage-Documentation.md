@@ -28,6 +28,8 @@ search = dif("C:/Path/to/Folder_A/", "C:/Path/to/Folder_B/")
 ``` 
 Folder paths must be specified as a Python string.
 
+_DifPy supports most major images formats, but since it makes use of the opencv library for image decoding, the supported formats are restricted to the ones listed in the [opencv documentation](https://vovkos.github.io/doxyrest-showcase/opencv/sphinx_rtd_theme/group_imgcodecs.html#:~:text=Currently%2C%20the%20following%20file%20formats%20are%20supported%3A)._
+
 ## Output
 DifPy gives various types of output that you may use depending on your use case:
 
