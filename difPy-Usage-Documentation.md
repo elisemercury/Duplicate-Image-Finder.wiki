@@ -99,7 +99,7 @@ It supports the following arguments:
 
 ```python
 dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-Z [OUTPUT_DIRECTORY]] 
-       [-s [{low,normal,high}]] [-px [PX_SIZE]] [-p [{True,False}]] [-o [{True,False}]]
+       [-s [{low,normal,high, int}]] [-px [PX_SIZE]] [-p [{True,False}]] [-o [{True,False}]]
        [-d [{True,False}]] [-D [{True,False}]]
 ```
 
