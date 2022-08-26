@@ -11,4 +11,4 @@ DifPy is constantly updated with new features and code improvements. In this Wik
 ## Feature requests
 
 1 | **[Open an issue](https://github.com/elisemercury/Duplicate-Image-Finder/issues)** and describe your idea  
-2 | **Contribute to difPy** and implement the missing feature yourself. Please follow the instructions and guidelines listed in the [difPy Contributor Guidelindes](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/Contributing-to-difPy).
+2 | **Contribute to difPy** and implement the missing feature yourself. Please follow the instructions listed in the [difPy Contributor Guidelindes](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/Contributing-to-difPy).
