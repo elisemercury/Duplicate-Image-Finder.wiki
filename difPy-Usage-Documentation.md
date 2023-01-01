@@ -77,6 +77,7 @@ search.stats
                "end_date" : "2022-06-13",
                "end_time" : "14:44:38",
                "seconds_elapsed" : 18.6113},
+ "recursive" : True,
  "similarity_grade" : "normal",
  "similarity_mse" : 200,
  "total_files_searched" : 1032,
@@ -99,17 +100,19 @@ It supports the following arguments:
 
 ```python
 dif.py [-h] -A DIRECTORY_A [-B [DIRECTORY_B]] [-Z [OUTPUT_DIRECTORY]] 
-       [-s [{low,normal,high,int}]] [-px [PX_SIZE]] [-p [{True,False}]] [-o [{True,False}]]
+       [-r [{True,False}]] [-s [{low,normal,high,int}]] [-px [PX_SIZE]] 
+       [-p [{True,False}]] [-o [{True,False}]]
        [-d [{True,False}]] [-D [{True,False}]]
 ```
 
 | | Parameter | | Parameter |
 | :---: | ------ | :---: | ------ | 
-| `-A` | directory_A | `-p` | `show_progress` |
-| `-B` | directory_B | `-o` | `show_output` |
-| `-Z` | output_directory | `-d` | `delete` |
+| `-A` | directory_A | `-px` | px_size |  
+| `-B` | directory_B | `-p` | `show_progress` |
+| `-Z` | output_directory | `-o` | `show_output` |
+| `-r`| recursive | `-d` | `delete` |
 | `-s` | similarity | `-D` | `silent_del` |
-| `-px` | px_size |  |  |
+
 
 The output of difPy is then written to files and saved in the working directory by default, or to the folder specified in the `-Z / -output_directory` parameter. The "xxx" in the filename is a unique timestamp:
 
@@ -123,12 +126,13 @@ difPy_stats_xxx.json
 DifPy has the following optional parameters:
 
 ```python
-dif(directory_A, directory_B, similarity="normal", px_size=50, 
+dif(directory_A, directory_B, recursive=True, similarity="normal", px_size=50, 
     show_progress=True, show_output=False, delete=False, silent_del=False)
 ```
 
 | Parameter | Type | Default Value | Other Values |
 | ------ | :---: | :---: | ------ | 
+| recursive | `bool` | `True`| `False`|
 | similarity | `str, int` | `'normal'` | `high`, `low`, any int |
 | px_size | `int`, `float` | `50` | any int or float (not recommended to change default) |
 | show_progress| `bool` | `True` | `False` |
@@ -139,6 +143,14 @@ dif(directory_A, directory_B, similarity="normal", px_size=50,
 :bell: Since [version v2.4.2](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4.2), the `sort_output` parameter has been deprecated.
 
 :bell: Since [version v2.4.1](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v2.4.1), the parameter `show_progress` has been changed to default `True`.
+
+### recursive (bool)
+
+Per default, difPy will search for duplicate images also in subfolders. If set to ``False``, subfolders will not be scanned. 
+
+```True```= (default) searches through subfolders in the directory paths
+
+```False``` = doesn't search through subfolders in the directory paths
 
 ### similarity (str, int)
 
