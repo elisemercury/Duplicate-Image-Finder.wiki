@@ -123,7 +123,7 @@ dif.py [-h] -D DIRECTORY [-Z [OUTPUT_DIRECTORY]]
 | `-D` | directory | `-p` | show_progress |  
 | `-Z` | output_directory | `-o` | show_output |
 | `-r`| recursive | `-d` | delete |
-| `-s` | similarity | `-D` | silent_del |
+| `-s` | similarity | `-sd` | silent_del |
 | `-px` | px_size | 
 
 When running from the CLI, the output of difPy is  written to files and saved in the working directory by default. To change the default output directory, specify the `-Z / -output_directory` parameter. The "xxx" in the output filenames is a unique timestamp:
