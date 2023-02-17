@@ -160,7 +160,7 @@ dif(*directory, fast_search=True, recursive=True, similarity="normal", px_size=5
 
 By default, when searching for duplicates, difPy will run the comparison process by using its **Fast Search Algorithm (FSA)**. This algorithm can provide significant performance increases and time complexity reduction.
 
-FSA can only be leveraged when searching for duplicates, not for similar images. Therefore, it will only be enabled if the `similarity` parameter is set to "low", "normal" or if it is <= 200. Even if `fast_search` is set to `True`, as long as the `similarity` parameter does not comply with the above requirements, FSA will be disabled by difPy, as it might otherwise lead to inaccurate results.
+FSA can only be leveraged when searching for duplicates, not for similar images. Therefore, it will only be enabled if the `similarity` parameter is set to "high", "normal" or if it is <= 200. Even if `fast_search` is set to `True`, as long as the `similarity` parameter does not comply with the above requirements, FSA will be disabled by difPy, as it might otherwise lead to inaccurate results.
 
 ```True```= (default) uses difPy's Fast Search Algorithm (FSA)
 
