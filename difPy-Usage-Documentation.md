@@ -90,13 +90,14 @@ search.stats
                "end_date" : "2023-02-15",
                "end_time" : "18:44:38",
                "seconds_elapsed" : 18.6113},
+ "fast_search": True,
  "recursive" : True,
  "match_mse" : 200,
  "files_searched" : 1032,
  "matches_found" : 852,
  "invalid_files" : 4}
 ``` 
-:bell: Since [version v3.0.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.0), the `search.stats` output structure has been improved and additionally includes the count of `"invalid_files"` i. e. files that could not be succesfully decoded as images.
+:new: **[difPy v3.0.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.0)** now outputs the count of **invalid files** in the target directory that could not be processed as images, as well information on whether the `fast_search` algorithm was used.
 
 ## CLI Usage
 You can make use of difPy through a CLI interface by using the following commands:
@@ -109,7 +110,7 @@ python dif.py -D"C:/Path/to/Folder_A/" "C:/Path/to/Folder_B/" "C:/Path/to/Folder
 It supports the following arguments:
 
 ```python
-dif.py [-h] -D DIRECTORY [-Z [OUTPUT_DIRECTORY]] 
+dif.py [-h] -D DIRECTORY [-Z [OUTPUT_DIRECTORY]] [-f [FAST_SEARCH]]
        [-r [{True,False}]] [-s [{low,normal,high,int}]] [-px [PX_SIZE]] 
        [-p [{True,False}]] [-o [{True,False}]]
        [-d [{True,False}]] [-sd [{True,False}]]
@@ -120,11 +121,11 @@ dif.py [-h] -D DIRECTORY [-Z [OUTPUT_DIRECTORY]]
 
 | | Parameter | | Parameter |
 | :---: | ------ | :---: | ------ | 
-| `-D` | directory | `-p` | show_progress |  
-| `-Z` | output_directory | `-o` | show_output |
+| `-D` | directory | `-px` | px_size |  
+| `-Z` | output_directory | `-p` | show_progress |
+| `-f`| fast_search | `-o` | show_output |
 | `-r`| recursive | `-d` | delete |
-| `-s` | similarity | `-sd` | silent_del |
-| `-px` | px_size | 
+| `-s` | similarity |  `-sd` | silent_del |
 
 When running from the CLI, the output of difPy is  written to files and saved in the working directory by default. To change the default output directory, specify the `-Z / -output_directory` parameter. The "xxx" in the output filenames is a unique timestamp:
 
@@ -144,6 +145,7 @@ dif(*directory, recursive=True, similarity="normal", px_size=50,
 
 | Parameter | Type | Default Value | Other Values |
 | ------ | :---: | :---: | ------ | 
+| fast_search | `bool` | `True` | `False` |
 | recursive | `bool` | `True`| `False`|
 | similarity | `str`, `int` | `'normal'` | `high`, `low`, any int |
 | px_size | `int`, `float` | `50` | any int or float (not recommended to change default) |
@@ -151,6 +153,17 @@ dif(*directory, recursive=True, similarity="normal", px_size=50,
 | show_output | `bool` | `False` | `True` |
 | delete | `bool` | `False` | `True` (use with care, cannot be undone) |
 | silent_del | `bool` | `False` | `True` (use with care, cannot be undone) |
+
+### fast_search (bool)
+
+By default, when searching for duplicates, difPy will run the comparison process by using its **Fast Search Algorithm (FSA)**. This algorithm can provide significant performance increases and time complexity reduction.
+
+FSA can only be leveraged when searching for duplicates, not for similar images. Therefore, it will only be enabled if the `similarity` parameter is set to "low", "normal" or if it is <= 200. Even if `fast_search` is set to `True`, as long as the `similarity` parameter does not comply with the above requirements, FSA will be disabled by difPy, as it might otherwise lead to inaccurate results.
+
+```True```= (default) uses difPy's Fast Search Algorithm (FSA)
+
+```False```= uses difPy's regular search algorithm
+
 
 ### recursive (bool)
 
