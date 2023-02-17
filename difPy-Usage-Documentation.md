@@ -4,7 +4,7 @@ DifPy is a Python package that searches for images in **one or more different fo
 
 DifPy does not compare images based on their hashes. It compares them based on their **tensors** i. e. the image content - this allows difPy to not only search for duplicate images, but also for **similar** images!
 
-> **difPy v3.0.0 has major performance improvements, new features and bug fixes**. For documentation on previous v2.4.5, please consult the [difPy Usage Documentation revision history](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/1c290e2a874ce4a5b5d2929ca58576af4f56a0b7).
+> **difPy v3.0 has major performance improvements, new features and bug fixes**. For documentation on previous v2.4.5, please consult the [difPy Usage Documentation revision history](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/1c290e2a874ce4a5b5d2929ca58576af4f56a0b7).
 
 ## How to install difPy?
 
@@ -26,7 +26,7 @@ search = dif("C:/Path/to/Folder/")
 
 ### II. Multi-Folder Search
 
-:bell: Since [version v3.0.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.0), difPy supports comparison of more than 2 folders simultaneously. DifPy will compare the **union** of all files within the specified folders.
+:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now supports comparison of more than 2 folders simultaneously. DifPy will compare the **union** of all files within the specified folders.
 
 To search for duplicates within mutliple folders, add as many folders as desired:
 
@@ -60,7 +60,7 @@ search.result
 }
 ``` 
 
-:bell: Since [version v3.0.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.0), the `search.result` output structure has been improved and additionally includes the MSE for each matched image.
+:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now has an improved `search.result` output structure and includes the MSE for each matched image.
 
 ### II. Lower Quality Images
 
@@ -97,7 +97,7 @@ search.stats
  "matches_found" : 852,
  "invalid_files" : 4}
 ``` 
-:new: **[difPy v3.0.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.0)** now outputs the count of **invalid files** in the target directory that could not be processed as images, as well information on whether the `fast_search` algorithm was used.
+:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now outputs the count of **invalid files** in the target directory that could not be processed as images, as well information on whether the `fast_search` algorithm was used.
 
 ## CLI Usage
 You can make use of difPy through a CLI interface by using the following commands:
@@ -116,7 +116,7 @@ dif.py [-h] -D DIRECTORY [-Z [OUTPUT_DIRECTORY]] [-f [FAST_SEARCH]]
        [-d [{True,False}]] [-sd [{True,False}]]
 ```
 
-:bell: Since [version v3.0.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.0), the CLI parameter `directory` has changed to `-D` and `silend_del` to `-sd`.
+:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** has adjusted CLI parameters: `directory` changed to `-D` and `silend_del` to `-sd`.
 
 
 | | Parameter | | Parameter |
@@ -139,7 +139,7 @@ difPy_stats_xxx.json
 DifPy supports the following parameters:
 
 ```python
-dif(*directory, recursive=True, similarity="normal", px_size=50, 
+dif(*directory, fast_search=True, recursive=True, similarity="normal", px_size=50, 
     show_progress=True, show_output=False, delete=False, silent_del=False)
 ```
 
@@ -156,6 +156,8 @@ dif(*directory, recursive=True, similarity="normal", px_size=50,
 
 ### fast_search (bool)
 
+:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now supports a new **Fast Search Algorithm (FSA)**.
+
 By default, when searching for duplicates, difPy will run the comparison process by using its **Fast Search Algorithm (FSA)**. This algorithm can provide significant performance increases and time complexity reduction.
 
 FSA can only be leveraged when searching for duplicates, not for similar images. Therefore, it will only be enabled if the `similarity` parameter is set to "low", "normal" or if it is <= 200. Even if `fast_search` is set to `True`, as long as the `similarity` parameter does not comply with the above requirements, FSA will be disabled by difPy, as it might otherwise lead to inaccurate results.
@@ -163,7 +165,6 @@ FSA can only be leveraged when searching for duplicates, not for similar images.
 ```True```= (default) uses difPy's Fast Search Algorithm (FSA)
 
 ```False```= uses difPy's regular search algorithm
-
 
 ### recursive (bool)
 
