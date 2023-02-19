@@ -38,7 +38,7 @@ search = dif("C:/Path/to/Folder_A/", "C:/Path/to/Folder_B/", "C:/Path/to/Folder_
 
 Folder paths must be specified as a Python string.
 
-By default, difPy leverages its [Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fast_search-bool).
+By default, difPy leverages its [Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation#fast_search-bool).
 
 _DifPy supports most major image formats, but since it makes use of the Pillow library for image decoding, the supported formats are restricted to the ones listed in the [Pillow documentation](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html)._
 
@@ -159,13 +159,13 @@ dif(*directory, fast_search=True, recursive=True, similarity="normal", px_size=5
 
 ### fast_search (bool)
 
-:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now supports a new **[Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fast-search-algorithm-fsa)**.
+:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now supports a new **[Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation#fast-search-algorithm-fsa)**.
 
-By default, when searching for duplicates, difPy will run the comparison process by using its **[Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fast-search-algorithm-fsa)**. This algorithm can provide significant performance increases and time complexity reduction.
+By default, when searching for duplicates, difPy will run the comparison process by using its **[Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation#fast-search-algorithm-fsa)**. This algorithm can provide significant performance increases and time complexity reduction.
 
-FSA can only be leveraged when searching for duplicates, not for similar images. Therefore, it will only be enabled if the `similarity` parameter is set to "high", "normal" or if it is <= 200. Even if `fast_search` is set to `True`, as long as the `similarity` parameter does not comply with the above requirements, FSA will be disabled by difPy, as it might otherwise lead to inaccurate results. Please refer to [FSA Best Practices](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fsa-best-practices) for recommendations on how to best leverage FSA.
+FSA can only be leveraged when searching for duplicates, not for similar images. Therefore, it will only be enabled if the `similarity` parameter is set to "high", "normal" or if it is <= 200. Even if `fast_search` is set to `True`, as long as the `similarity` parameter does not comply with the above requirements, FSA will be disabled by difPy, as it might otherwise lead to inaccurate results. Please refer to [FSA Best Practices](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation#fsa-best-practices) for recommendations on how to best leverage FSA.
 
-```True```= (default) uses difPy's **[Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fast-search-algorithm-fsa)**
+```True```= (default) uses difPy's **[Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation#fast-search-algorithm-fsa)**
 
 ```False```= uses difPy's regular search algorithm
 
@@ -208,9 +208,9 @@ By default, this parameter is set to ``True`` and difPy will show a progress bar
 
 ### show_output (bool)
 
-By default, difPy will output data as described under section [output](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#output). To display the matched images in the console output, change this value to ``True``.
+By default, difPy will output data as described under section [output](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation#output). To display the matched images in the console output, change this value to ``True``.
 
-```False```= (default) output as in section [output](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#output)
+```False```= (default) output as in section [output](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation#output)
 
 ```True``` = displays the matched images and their filename in the console output
 
@@ -220,7 +220,7 @@ By default, difPy will output data as described under section [output](https://g
 
 When set to ``True``, the lower resolution duplicate images that were found by difPy are deleted from the folder(s). 
 
-The images are deleted based on the `lower_quality` output as described under section [output](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#output). After auto-deleting the images, every match group will be left with one single image: the image with the highest quality among its match group.
+The images are deleted based on the `lower_quality` output as described under section [output](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation#output). After auto-deleting the images, every match group will be left with one single image: the image with the highest quality among its match group.
 
 `delete` asks for user confirmation before deleting the images. To skip the user confirmation, set `silent_del` to ```True```.  
                            
