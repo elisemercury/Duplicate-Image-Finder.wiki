@@ -1,10 +1,11 @@
 ## What is difPy?
+![PyPIv](https://img.shields.io/pypi/v/difPy)
 
 DifPy is a Python package that searches for images in **one or more different folders**, including their **sub folders**, compares the images it found and checks whether these are duplicate or similar images. 
 
 DifPy does not compare images based on their hashes. It compares them based on their **tensors** i. e. the image content - this allows difPy to not only search for duplicate images, but also for **similar** images!
 
-> **difPy v3.0 has major performance improvements, new features and bug fixes**. For documentation on previous v2.4.5, please consult the [difPy Usage Documentation revision history](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/1c290e2a874ce4a5b5d2929ca58576af4f56a0b7).
+> **difPy v3.0 has major performance improvements, new features and bug fixes**. For documentation on previous v2.4.5, please check the [difPy Usage Documentation revision history](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/1c290e2a874ce4a5b5d2929ca58576af4f56a0b7).
 
 ## How to install difPy?
 
@@ -37,7 +38,7 @@ search = dif("C:/Path/to/Folder_A/", "C:/Path/to/Folder_B/", "C:/Path/to/Folder_
 
 Folder paths must be specified as a Python string.
 
-_DifPy supports most major image formats, but since it makes use of the opencv library for image decoding, the supported formats are restricted to the ones listed in the [opencv documentation](https://vovkos.github.io/doxyrest-showcase/opencv/sphinx_rtd_theme/group_imgcodecs.html#:~:text=Currently%2C%20the%20following%20file%20formats%20are%20supported%3A)._
+_DifPy supports most major image formats, but since it makes use of the Pillow library for image decoding, the supported formats are restricted to the ones listed in the [Pillow documentation](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html)._
 
 ## Output
 DifPy returns various types of output that you may use depending on your use case:
@@ -156,13 +157,13 @@ dif(*directory, fast_search=True, recursive=True, similarity="normal", px_size=5
 
 ### fast_search (bool)
 
-:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now supports a new **Fast Search Algorithm (FSA)**.
+:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now supports a new **[Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fast-search-algorithm-fsa)**.
 
-By default, when searching for duplicates, difPy will run the comparison process by using its **Fast Search Algorithm (FSA)**. This algorithm can provide significant performance increases and time complexity reduction.
+By default, when searching for duplicates, difPy will run the comparison process by using its **[Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fast-search-algorithm-fsa)**. This algorithm can provide significant performance increases and time complexity reduction.
 
-FSA can only be leveraged when searching for duplicates, not for similar images. Therefore, it will only be enabled if the `similarity` parameter is set to "high", "normal" or if it is <= 200. Even if `fast_search` is set to `True`, as long as the `similarity` parameter does not comply with the above requirements, FSA will be disabled by difPy, as it might otherwise lead to inaccurate results.
+FSA can only be leveraged when searching for duplicates, not for similar images. Therefore, it will only be enabled if the `similarity` parameter is set to "high", "normal" or if it is <= 200. Even if `fast_search` is set to `True`, as long as the `similarity` parameter does not comply with the above requirements, FSA will be disabled by difPy, as it might otherwise lead to inaccurate results. Please refer to [FSA Best Practices](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fsa-best-practices) for recommendations on how to best leverage FSA.
 
-```True```= (default) uses difPy's Fast Search Algorithm (FSA)
+```True```= (default) uses difPy's **[Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fast-search-algorithm-fsa)**
 
 ```False```= uses difPy's regular search algorithm
 
@@ -186,7 +187,7 @@ DifPy can f. e. search for exact matching **duplicate** images, or search for im
 
 ``"low"`` = searches for similar images. MSE threshold is set to 1000.
 
-The match MSE threshold and be adjusted manually by setting `similarity` parmeter to any integer. DifPy will then search for images that match an MSE threshold lower than the one specified.
+The match MSE threshold and be adjusted manually by setting `similarity` parmeter to any integer. DifPy will then search for images that match an MSE threshold equal to or lower than the one specified.
 
 ### px_size (int)
 
@@ -226,3 +227,25 @@ The images are deleted based on the `lower_quality` output as described under se
 ! Please use with care, as this cannot be undone
 
 When set to ``True``, the user confirmation is skipped and the lower resolution matched images that were found by difPy are automatically deleted from their folder(s). 
+
+## Fast Search Algorithm (FSA)
+
+Since v3.0.0, difPy supports a new Fast Search Algorithm. This algorithm can provide significant performance increases and time complexity reduction when searching for duplicates.
+
+With the classic difPy algorithm, each image would be compared to every other successive image (by order of images found in the directories). Comparing every image is a very precise option, but leads to high time complexity. When searching for duplicates, this time complexity can be reduced by applying FSA. With FSA, difPy compares an image until it finds a duplicate. This duplicate is classified as duplicate, and then excluded from the succeeding search. 
+
+> Example: in the first round, difPy searches for duplicates to imageA and finds imageB and imageC. In the next rounds, the search for duplicates of imageB and imageC will be skipped, since they are all duplicates and no further comparison is required.
+
+Due to its nature, FSA is very efficient when run on duplicate searches, but it is **not advised to be used when searching for similar images**, as the result might be inaccurate. **When searching for similar images, difPy's classic algorithm should be used by setting** `fast_search` **to** `False`.
+
+> Example: imageA might be similar to imageB and imageC, but this does not imply that imageB is similar to imageC. Nevertheless, FSA would assume imageB and imageC to be equally similar and would therefore potentially return wrong results.
+
+When searching for similar images, difPy automatically disables FSA to ensure accurate search results. This applies when `similarity` is set to `low` or if `similarity` is manually set to a value > 200.
+
+### FSA Best Practices
+
+Usually, FSA will be accurate enough to find duplicates with the default difPy settings (`similarity`=`'normal'`). In edge cases, FSA can lead to inaccurate results even when used on default settings. Such an edge case includes, but is not limited to: comparing a high number of images that need **high precision** to be compared: for example, when comparing images that contain **text**. When comparing images with text, it is advised to set `similarity` to `'high'`, **or** to disable Fast Search.
+
+To **increase difPy's precision**, the following settings are recommended:
+  * Search for duplicates: `similarity='high'` and `fast_search=True`
+  * Search for similar images: `fast_search=False`
