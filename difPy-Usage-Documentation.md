@@ -29,7 +29,7 @@ search = dif("C:/Path/to/Folder/")
 
 :new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now supports comparison of more than 2 folders simultaneously. DifPy will compare the **union** of all files within the specified folders.
 
-To search for duplicates within mutliple folders, add as many folders as desired:
+To search for duplicates within multiple folders, add as many folders as desired:
 
 ```python
 from difPy import dif
@@ -37,6 +37,8 @@ search = dif("C:/Path/to/Folder_A/", "C:/Path/to/Folder_B/", "C:/Path/to/Folder_
 ``` 
 
 Folder paths must be specified as a Python string.
+
+By default, difPy leverages its [Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#fast_search-bool).
 
 _DifPy supports most major image formats, but since it makes use of the Pillow library for image decoding, the supported formats are restricted to the ones listed in the [Pillow documentation](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html)._
 
@@ -206,9 +208,9 @@ By default, this parameter is set to ``True`` and difPy will show a progress bar
 
 ### show_output (bool)
 
-By default, difPy will output data as described under section [output](TBD). To display the matched images in the console output, change this value to ``True``.
+By default, difPy will output data as described under section [output](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#output). To display the matched images in the console output, change this value to ``True``.
 
-```False```= (default) output as in section [output](TBD)
+```False```= (default) output as in section [output](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#output)
 
 ```True``` = displays the matched images and their filename in the console output
 
@@ -218,7 +220,7 @@ By default, difPy will output data as described under section [output](TBD). To 
 
 When set to ``True``, the lower resolution duplicate images that were found by difPy are deleted from the folder(s). 
 
-The images are deleted based on the `lower_quality` output as described under section [output](TBD). After auto-deleting the images, every match group will be left with one single image: the image with the highest quality among its match group.
+The images are deleted based on the `lower_quality` output as described under section [output](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation/_edit#output). After auto-deleting the images, every match group will be left with one single image: the image with the highest quality among its match group.
 
 `delete` asks for user confirmation before deleting the images. To skip the user confirmation, set `silent_del` to ```True```.  
                            
