@@ -105,7 +105,7 @@ search.stats
  "matches_found" : 852,
  "invalid_files" : 4}
 ``` 
-:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now outputs the count of **invalid files** in the target directory that could not be processed as images, as well information on whether the `fast_search` algorithm was used.
+:new: **[difPy v3.0](https://github.com/elisemercury/Duplicate-Image-Finder/releases/tag/v3.0.1)** now outputs the count of **invalid files** in the target directory that could not be processed as images, as well as information on whether the `fast_search` algorithm was used.
 
 ## CLI Usage
 You can make use of difPy through a CLI interface by using the following commands:
