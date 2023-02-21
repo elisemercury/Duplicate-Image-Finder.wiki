@@ -35,8 +35,13 @@ To search for duplicates within multiple folders, add as many folders as desired
 from difPy import dif
 search = dif("C:/Path/to/Folder_A/", "C:/Path/to/Folder_B/", "C:/Path/to/Folder_C/", ...)
 ``` 
+... or add a `list` of folders:
 
-Folder paths must be specified as a Python string.
+```python
+from difPy import dif
+search = dif(["C:/Path/to/Folder_A/", "C:/Path/to/Folder_B/", "C:/Path/to/Folder_C/", ... ])
+``` 
+Folder paths must be specified as either standalone Python strings, or within a Python list. 
 
 By default, difPy leverages its [Fast Search Algorithm (FSA)](https://github.com/elisemercury/Duplicate-Image-Finder/wiki/difPy-Usage-Documentation#fast_search-bool).
 
@@ -108,7 +113,7 @@ You can make use of difPy through a CLI interface by using the following command
 ```python
 python dif.py -D "C:/Path/to/Folder/"
 
-python dif.py -D"C:/Path/to/Folder_A/" "C:/Path/to/Folder_B/" "C:/Path/to/Folder_C/"
+python dif.py -D "C:/Path/to/Folder_A/" "C:/Path/to/Folder_B/" "C:/Path/to/Folder_C/"
 ```
 It supports the following arguments:
 
@@ -148,6 +153,7 @@ dif(*directory, fast_search=True, recursive=True, similarity="normal", px_size=5
 
 | Parameter | Type | Default Value | Other Values |
 | ------ | :---: | :---: | ------ | 
+| directory | `str`, `list` | | |
 | fast_search | `bool` | `True` | `False` |
 | recursive | `bool` | `True`| `False`|
 | similarity | `str`, `int` | `'normal'` | `high`, `low`, any int |
